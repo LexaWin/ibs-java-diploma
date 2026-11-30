@@ -65,7 +65,7 @@ public final class AnalyticsCommandService {
      * @return сумма значений населения
      * @throws IOException если файл населения не удалось прочитать
      */
-    public synchronized long totalPopulation() throws IOException {
+    public long totalPopulation() throws IOException {
         return useAnalyticsCommandService(EnumSet.of(DataSource.POPULATION)).totalPopulation();
     }
 
@@ -77,7 +77,7 @@ public final class AnalyticsCommandService {
      * @return отсортированная карта ZIP-кодов и суммы штрафов на жителя
      * @throws IOException если один из необходимых файлов не удалось прочитать
      */
-    public synchronized NavigableMap<String, BigDecimal> finesPerCapita() throws IOException {
+    public NavigableMap<String, BigDecimal> finesPerCapita() throws IOException {
         return useAnalyticsCommandService(EnumSet.of(DataSource.PARKING, DataSource.POPULATION)).finesPerCapita();
     }
 
@@ -89,7 +89,7 @@ public final class AnalyticsCommandService {
      * @return среднее значение показателя; при некорректном или отсутствующем ZIP возвращается ноль
      * @throws IOException если файл недвижимости не удалось прочитать
      */
-    public synchronized BigDecimal averageProperty(String zip, PropertyMetric metric) throws IOException {
+    public BigDecimal averageProperty(String zip, PropertyMetric metric) throws IOException {
         return useAnalyticsCommandService(EnumSet.of(DataSource.PROPERTIES)).averageProperty(zip, metric);
     }
 
@@ -100,7 +100,7 @@ public final class AnalyticsCommandService {
      * @return сумма валидных рыночных стоимостей, делённая на население; при недостатке данных — ноль
      * @throws IOException если файл недвижимости или населения не удалось прочитать
      */
-    public synchronized BigDecimal marketValuePerCapita(String zip) throws IOException {
+    public BigDecimal marketValuePerCapita(String zip) throws IOException {
         return useAnalyticsCommandService(EnumSet.of(DataSource.PROPERTIES, DataSource.POPULATION)).marketValuePerCapita(zip);
     }
 
@@ -111,7 +111,7 @@ public final class AnalyticsCommandService {
      * @return метрики по ZIP-кодам и коэффициент ранговой корреляции Спирмена, если он определён
      * @throws IOException если хотя бы один из необходимых файлов не удалось прочитать
      */
-    public synchronized AdditionalFeatureResult additionalFeature() throws IOException {
+    public AdditionalFeatureResult additionalFeature() throws IOException {
         return useAnalyticsCommandService(EnumSet.allOf(DataSource.class)).additionalFeature();
     }
 }

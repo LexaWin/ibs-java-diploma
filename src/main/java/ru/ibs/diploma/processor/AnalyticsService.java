@@ -49,7 +49,7 @@ public class AnalyticsService {
      *
      * @return количество сохранённых записей кеша
      */
-    public int cachedResultCount() {
+    int cachedResultCount() {
         return cache.size();
     }
 

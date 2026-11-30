@@ -93,8 +93,7 @@ public class CliConfig {
             throw new CliValidationException("error.file.unreadable", path.toString());
         }
         try (var input = Files.newInputStream(path)) {
-            // Проверка открытия позволяет сообщить о недоступном файле до отображения меню.
-            input.readNBytes(0);
+            // Файл успешно открыт.
         } catch (IOException ex) {
             throw new CliValidationException("error.file.unreadable", path.toString());
         }

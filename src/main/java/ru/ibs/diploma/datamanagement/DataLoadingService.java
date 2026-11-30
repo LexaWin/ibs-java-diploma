@@ -19,18 +19,11 @@ import java.util.concurrent.*;
 /**
  * Загружает по запросу выбранные источники данных и преобразует их в общий
  * контейнер {@link LoadedData}.
- * <p>Для небольших наборов используется последовательное чтение, а при запросе
- * нескольких файлов суммарным размером от 5 MiB — параллельное. Сервис не
- * выполняет аналитические вычисления.
+ * <p>Для одного файла используется последовательное чтение, а при запросе
+ * нескольких файлов — параллельное.
  */
 @Service
 public class DataLoadingService {
-    /**
-     * Минимальный суммарный размер запрошенных файлов, при котором чтение нескольких источников
-     * переключается на параллельный режим. Значение равно 5 MiB.
-     */
-    private static final long PARALLEL_THRESHOLD_BYTES = 5L * 1024 * 1024;
-
     private final ParkingCsvReader csvReader;
     private final ParkingJsonReader jsonReader;
     private final PropertyCsvReader propertiesReader;
@@ -125,7 +118,7 @@ public class DataLoadingService {
         for (DataSource source : sources) {
             bytes += Files.size(path(config, source));
         }
-        if (sources.size() > 1 && bytes >= PARALLEL_THRESHOLD_BYTES) {
+        if (sources.size() > 1) {
             logger.log("DATA_LOADING mode=parallel bytes=" + bytes + " sources=" + sources);
             return loadInParallel(config, sources);
         }
@@ -191,8 +184,6 @@ public class DataLoadingService {
      * @throws IOException если файл не удалось прочитать или разобрать
      */
     private List<ParkingViolation> readParking(CliConfig config) throws IOException {
-        logger.log("DATA_FILE_OPEN source=parking path=" + config.getParkingFile());
-
         return "csv".equals(config.getParkingFormat())
                 ? csvReader.read(config.getParkingFile())
                 : jsonReader.read(config.getParkingFile());
@@ -206,7 +197,6 @@ public class DataLoadingService {
      * @throws IOException если файл не удалось прочитать или его заголовки некорректны
      */
     private List<PropertyEntry> readProperties(CliConfig config) throws IOException {
-        logger.log("DATA_FILE_OPEN source=properties path=" + config.getPropertiesFile());
         return propertiesReader.read(config.getPropertiesFile());
     }
 
@@ -218,7 +208,6 @@ public class DataLoadingService {
      * @throws IOException если файл не удалось прочитать
      */
     private List<PopulationEntry> readPopulation(CliConfig config) throws IOException {
-        logger.log("DATA_FILE_OPEN source=population path=" + config.getPopulationFile());
         return populationReader.read(config.getPopulationFile());
     }
 

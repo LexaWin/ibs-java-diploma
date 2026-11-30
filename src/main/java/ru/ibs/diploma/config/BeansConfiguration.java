@@ -25,22 +25,10 @@ public class BeansConfiguration {
     @Bean
     public ApplicationLogger applicationLogger(ApplicationArguments arguments) {
         String[] args = arguments.getSourceArgs();
-        // Резервный журнал позволяет сообщить о неверном количестве аргументов, не прерывая создание компонентов Spring.
-        Path path = args.length == 5 ? safePath(args[4]) : Path.of("application.log");
-        return new FileLogger(path);
-    }
+        // Резервный журнал позволяет сообщить о неверном количестве аргументов,
+        // не прерывая создание компонентов Spring.
+        Path logPath = args.length == 5 ? Path.of(args[4]) : Path.of("application.log");
 
-    /**
-     * Преобразует строку пути в {@link Path}; при некорректном пути выбирает резервный файл.
-     *
-     * @param logName имя или путь файла журнала из командной строки
-     * @return корректный путь к файлу журнала
-     */
-    private Path safePath(String logName) {
-        try {
-            return Path.of(logName);
-        } catch (RuntimeException e) {
-            return Path.of("application.log");
-        }
+        return new FileLogger(logPath);
     }
 }

@@ -38,14 +38,13 @@ public final class DataLoadingSession {
 
     /**
      * Возвращает объединённый снимок данных, дозагружая только ещё не читавшиеся источники.
-     * Метод синхронизирован, чтобы параллельные запросы не запускали повторную загрузку одного источника.
      *
      * @param requested требуемые для текущей операции источники
      * @return снимок всех источников, успешно загруженных в этой сессии
      * @throws IOException если чтение любого недостающего источника завершилось ошибкой
      * @throws IllegalArgumentException если набор источников равен {@code null}
      */
-    public synchronized LoadedData load(EnumSet<DataSource> requested) throws IOException {
+    public LoadedData load(EnumSet<DataSource> requested) throws IOException {
         if (requested == null) {
             throw new IllegalArgumentException("Не задан набор источников");
         }

@@ -31,15 +31,6 @@ public final class PropertyStats {
         this.livableAreaCount = livableAreaCount;
     }
 
-    /**
-     * Создаёт пустой агрегат без учтённых значений.
-     *
-     * @return агрегат с нулевыми суммами и счётчиками
-     */
-    public static PropertyStats empty() {
-        return new PropertyStats(BigDecimal.ZERO, 0, BigDecimal.ZERO, 0);
-    }
-
     /** @return сумма валидных рыночных стоимостей */
     public BigDecimal getMarketValueSum() {
         return marketValueSum;
